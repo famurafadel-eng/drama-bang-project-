@@ -1,0 +1,97 @@
+====================================================================
+DRAMABANG — PANDUAN MENJALANKAN APLIKASI & DAFTAR AKUN
+====================================================================
+
+1. TENTANG PROYEK
+-----------------
+DramaBang adalah aplikasi web streaming drama pendek (Topik 6: Web
+nonton seperti Netflix) menggunakan Laravel 13 dan Filament 5 dengan
+fitur transaksi dompet koin, buka episode berbayar, klaim koin
+harian, promo top-up, watchlist, dan penyimpanan progres tontonan.
+
+
+2. PRASYARAT DI KOMPUTER PENERIMA
+--------------------------------
+Pastikan di komputer sudah terpasang:
+- PHP versi 8.3 atau lebih baru (disarankan 8.4 / 8.5)
+- Ekstensi PHP aktif: intl, pdo_sqlite, sqlite3, mbstring, openssl,
+  gd, fileinfo, curl, zip
+  (PENTING: ekstensi "intl" wajib aktif di php.ini agar Panel Admin
+   Filament tidak error/loading terus).
+- Composer (jika membuka versi folder tanpa folder vendor/)
+
+
+3. CARA MENJALANKAN DI KOMPUTER TEMAN
+-------------------------------------
+A. Jika membuka FOLDER SIAP DRIVE (belum ada folder "vendor"):
+   1. Download seluruh folder dari Google Drive lalu buka terminal /
+      Command Prompt / PowerShell di dalam folder proyek.
+   2. Jalankan:
+      composer install
+   3. Pastikan file .env sudah ada (jika belum, copy .env.example ke .env
+      lalu jalankan: php artisan key:generate).
+   4. Jalankan symlink storage & migrasi (jika database belum ada):
+      php artisan storage:link
+      php artisan migrate --seed
+      (Catatan: database/database.sqlite sudah terisi data contoh; jika
+       ingin reset ulang dari awal, jalankan: php artisan migrate:fresh --seed)
+   5. Jalankan server:
+      php artisan serve
+   6. Buka browser ke: http://127.0.0.1:8000
+
+B. Jika membuka dari FILE ZIP LENGKAP (sudah ada folder "vendor"):
+   1. Ekstrak file ZIP.
+   2. Buka terminal di dalam folder hasil ekstrak.
+   3. Jalankan:
+      php artisan storage:link
+      php artisan serve
+   4. Buka browser ke: http://127.0.0.1:8000
+
+Catatan:
+- Jika port 8000 sedang dipakai aplikasi lain di Windows, jalankan:
+  php artisan serve --port=8080
+  lalu buka http://127.0.0.1:8080 (dan sesuaikan APP_URL di file .env).
+- Jika ingin memakai MySQL (XAMPP/Laragon), ubah konfigurasi DB_* di
+  file .env ke mysql lalu jalankan: php artisan migrate:fresh --seed
+
+
+4. DAFTAR AKUN DEMO & CARA LOGIN
+--------------------------------
+A. HALAMAN PENGGUNA (PENONTON)
+   URL   : http://127.0.0.1:8000/login  (atau port 8080 jika diganti)
+   Email : user@dramabang.com
+   Pass  : password
+   (Saldo awal: 120 Koin. Jika daftar akun baru di /register otomatis
+    mendapat bonus +25 Koin.)
+
+B. PANEL ADMIN (FILAMENT)
+   URL   : http://127.0.0.1:8000/admin/login
+   Email : admin@dramabang.com
+   Pass  : password
+   (Hanya akun dengan role "admin" yang bisa masuk ke /admin.)
+
+
+5. FITUR & DATA TRANSAKSI UNTUK PRESENTASI / UJI COBA
+-----------------------------------------------------
+1. Beranda (/): Hero banner slider, filter genre, pencarian, Lanjutkan
+   Menonton, Trending, Top Choice.
+2. Detail & Nonton (/series/janji-di-senja-jakarta): Episode 1-2 gratis,
+   Episode 3-4 berbayar koin; progres tontonan tersimpan otomatis.
+3. Top Up Koin (/top-up):
+   - Klaim Bonus Harian: +15 Koin (1x sehari).
+   - Kode Promo: DRAMABARU (tambahan +20 Koin).
+   - Mode Checkout: bisa "Simulasi Bayar Langsung (Success)" atau
+     "Tagihan Pending" lalu dikonfirmasi oleh Admin di menu
+     Admin -> Top Up Koin -> tombol Konfirmasi.
+4. Daftar Saya (/watchlist) & Profil (/profil).
+
+
+6. LOKASI LAPORAN & SCREENSHOT (SIAP PRINT)
+-------------------------------------------
+Cek folder "docs/" di dalam proyek:
+- docs/LAPORAN_FINAL_PROJECT.pdf   (Laporan PDF siap cetak)
+- docs/LAPORAN_FINAL_PROJECT.html  (Edit Nama/NIM/Link GitHub lalu Ctrl+P)
+- docs/LAPORAN_FINAL_PROJECT.md    (Versi teks Markdown)
+- docs/DEPLOYMENT.md               (Panduan hosting online untuk nilai plus)
+- docs/screenshots/                (11 screenshot seluruh halaman web)
+====================================================================

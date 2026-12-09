@@ -21,6 +21,7 @@
 /public/hot
 /public/js/filament
 /public/storage
+/dist
 /database/*.sqlite
 /database/*.sqlite-journal
 /storage/*.key

@@ -40,7 +40,7 @@
                     </span>
                 </a>
 
-                <nav class="hidden md:flex items-center gap-1 text-sm font-medium">
+                <nav class="hidden md:flex items-center gap-1 text-sm font-medium whitespace-nowrap">
                     <a href="{{ route('home') }}" class="px-3 py-2 rounded-lg transition {{ request()->routeIs('home') ? 'bg-white/10 text-white' : 'text-zinc-400 hover:text-white hover:bg-white/5' }}">
                         Beranda
                     </a>

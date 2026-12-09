@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Laporan Final Project — DramaBang</title>
+    <style>
+        @page { size: A4; margin: 18mm; }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #18181b;
+            line-height: 1.55;
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 24px;
+            font-size: 13px;
+        }
+        h1 { font-size: 22px; margin-bottom: 4px; color: #9f1239; }
+        h2 { font-size: 16px; margin-top: 24px; border-bottom: 2px solid #e4e4e7; padding-bottom: 4px; color: #18181b; }
+        h3 { font-size: 14px; margin-top: 16px; margin-bottom: 6px; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 12px; }
+        th, td { border: 1px solid #d4d4d8; padding: 7px 10px; text-align: left; vertical-align: top; }
+        th { background-color: #f4f4f5; font-weight: 700; }
+        .meta { background: #fafafa; border: 1px solid #e4e4e7; border-radius: 8px; padding: 12px 16px; margin: 12px 0; }
+        .shot-card { page-break-inside: avoid; margin: 14px 0 22px; border: 1px solid #e4e4e7; border-radius: 8px; padding: 10px; background: #fafafa; }
+        .shot-card h4 { margin: 0 0 8px; font-size: 13px; color: #27272a; }
+        .shot-card img { width: 100%; height: auto; border-radius: 4px; border: 1px solid #d4d4d8; display: block; }
+        code { background: #f4f4f5; padding: 1px 5px; border-radius: 4px; font-family: Consolas, monospace; font-size: 12px; }
+        .page-break { page-break-before: always; }
+        @media print {
+            body { padding: 0; max-width: none; }
+            .no-print { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="no-print" style="background:#fef3c7;border:1px solid #f59e0b;padding:10px 14px;border-radius:8px;margin-bottom:16px;font-size:12px;">
+        <strong>Tips Cetak:</strong> Isi Nama, NIM, dan Link GitHub pada file ini lalu tekan <code>Ctrl + P</code> untuk mencetak atau menyimpan sebagai PDF.
+    </div>
+
+    <h1>LAPORAN FINAL PROJECT PEMROGRAMAN WEB (LARAVEL)</h1>
+    <p style="margin-top:0;color:#52525b;font-weight:600;">DramaBang — Platform Streaming Drama Pendek dengan Sistem Transaksi Koin</p>
+
+    <div class="meta">
+        <strong>Topik Proyek:</strong> Topik 6 — Web Nonton seperti Netflix<br>
+        <strong>Teknologi:</strong> Laravel 13, Filament 5, Tailwind CSS, SQLite / MySQL<br>
+        <strong>Link Repository GitHub:</strong> <code>https://github.com/&lt;username-github&gt;/drama-bang-project</code><br>
+        <strong>Link Hosting Online (Nilai Plus):</strong> <code>https://&lt;domain-hosting-anda&gt;</code>
+    </div>
+
+    <h2>1. Identitas Anggota Kelompok</h2>
+    <table>
+        <thead>
+            <tr>
+                <th style="width:36px;">No</th>
+                <th>Nama Lengkap</th>
+                <th style="width:130px;">NIM</th>
+                <th>Deskripsi Kerja</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td><em>[Isi Nama Anggota 1]</em></td>
+                <td><em>[Isi NIM 1]</em></td>
+                <td>Perancangan database, migrasi, seeder, serta konfigurasi backend &amp; panel admin Filament.</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td><em>[Isi Nama Anggota 2]</em></td>
+                <td><em>[Isi NIM 2]</em></td>
+                <td>Pengembangan logika transaksi koin (top-up, bonus harian, promo, buka episode) &amp; controller.</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td><em>[Isi Nama Anggota 3]</em></td>
+                <td><em>[Isi NIM 3]</em></td>
+                <td>Perancangan antarmuka frontend (Blade &amp; Tailwind CSS), pengujian otomatis, dan penyusunan laporan.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>2. Struktur Database &amp; Data Transaksi</h2>
+    <p>Proyek ini menggunakan <strong>12 tabel utama</strong> (memenuhi syarat minimal 3 tabel dan memiliki data transaksi):</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Nama Tabel</th>
+                <th>Fungsi Utama</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td><code>users</code></td><td>Menyimpan data akun pengguna (peran <code>admin</code> dan <code>user</code>).</td></tr>
+            <tr><td><code>wallets</code></td><td>Menyimpan saldo koin (<code>coin_balance</code>) milik masing-masing pengguna.</td></tr>
+            <tr><td><code>coin_packages</code></td><td>Daftar paket koin, bonus koin, dan harga paket.</td></tr>
+            <tr><td><code>coin_top_ups</code></td><td><strong>Data Transaksi Top Up Koin:</strong> kode unik <code>TOPUP-...</code>, total koin, harga, metode bayar, promo, dan status (<code>pending</code>/<code>success</code>/<code>failed</code>).</td></tr>
+            <tr><td><code>coin_claims</code></td><td><strong>Data Transaksi Bonus Harian:</strong> mencatat klaim +15 koin harian per pengguna per tanggal.</td></tr>
+            <tr><td><code>genres</code></td><td>Daftar kategori genre drama.</td></tr>
+            <tr><td><code>series</code></td><td>Data serial drama, sinopsis, thumbnail, rating usia, tahun rilis, dan status sorotan.</td></tr>
+            <tr><td><code>series_episodes</code></td><td>Daftar episode tiap drama, file video, status kunci, dan biaya koin.</td></tr>
+            <tr><td><code>unlocked_episodes</code></td><td><strong>Data Transaksi Buka Episode:</strong> mencatat episode berbayar yang telah dibuka oleh pengguna.</td></tr>
+            <tr><td><code>watch_progress</code></td><td>Menyimpan progres tontonan terakhir dan status selesai tiap episode.</td></tr>
+            <tr><td><code>watchlists</code></td><td>Menyimpan daftar drama favorit pengguna (Daftar Saya).</td></tr>
+            <tr><td><code>banners</code></td><td>Banner promosi utama pada halaman beranda.</td></tr>
+        </tbody>
+    </table>
+
+    <h2>3. Orisinalitas Tampilan &amp; Logika Program</h2>
+    <ul>
+        <li><strong>Desain Antarmuka Kustom:</strong> Tema <em>Dark Cinema</em> dengan palet obsidian-crimson-amber, hero banner carousel, filter genre, pencarian katalog, serta tata letak responsif desktop dan mobile.</li>
+        <li><strong>Logika Bisnis Unik:</strong>
+            <ul>
+                <li>Bonus pendaftaran otomatis <strong>+25 Koin</strong> bagi pengguna baru.</li>
+                <li>Fitur <strong>Klaim Bonus Harian (+15 Koin/hari)</strong> dengan validasi satu kali per hari.</li>
+                <li>Kode promo <code>DRAMABARU</code> (+20 koin bonus) serta pilihan metode bayar dan alur verifikasi instan maupun <em>pending</em> di Panel Admin.</li>
+                <li>Transaksi pembukaan episode berbayar menggunakan <code>DB::transaction</code> dan <code>lockForUpdate()</code> untuk menjaga konsistensi saldo dompet.</li>
+                <li>Auto-save progres tontonan video HTML5 dan fitur Daftar Saya (Watchlist).</li>
+            </ul>
+        </li>
+    </ul>
+
+    <div class="page-break"></div>
+    <h2>4. Tampilan Web Per Halaman</h2>
+
+    <div class="shot-card"><h4>4.1 Halaman Beranda (<code>/</code>)</h4><img src="screenshots/01-beranda.png" alt="Beranda"></div>
+    <div class="shot-card"><h4>4.2 Halaman Detail Series (<code>/series/janji-di-senja-jakarta</code>)</h4><img src="screenshots/02-detail-series.png" alt="Detail Series"></div>
+    <div class="shot-card"><h4>4.3 Halaman Pemutar Video Episode (<code>/series/janji-di-senja-jakarta/episode/1</code>)</h4><img src="screenshots/03-watch-episode.png" alt="Watch Episode"></div>
+    <div class="shot-card"><h4>4.4 Halaman Login Pengguna (<code>/login</code>)</h4><img src="screenshots/04-login.png" alt="Login"></div>
+    <div class="shot-card"><h4>4.5 Halaman Registrasi Pengguna (<code>/register</code>)</h4><img src="screenshots/05-register.png" alt="Register"></div>
+    <div class="shot-card"><h4>4.6 Halaman Login Panel Admin (<code>/admin/login</code>)</h4><img src="screenshots/06-admin-login.png" alt="Admin Login"></div>
+    <div class="shot-card"><h4>4.7 Halaman Top Up Koin &amp; Riwayat Transaksi (<code>/top-up</code>)</h4><img src="screenshots/07-top-up.png" alt="Top Up Koin"></div>
+    <div class="shot-card"><h4>4.8 Halaman Daftar Saya / Watchlist (<code>/watchlist</code>)</h4><img src="screenshots/08-watchlist.png" alt="Watchlist"></div>
+    <div class="shot-card"><h4>4.9 Halaman Profil &amp; Riwayat Tontonan (<code>/profil</code>)</h4><img src="screenshots/09-profil.png" alt="Profil"></div>
+    <div class="shot-card"><h4>4.10 Dashboard Panel Admin (<code>/admin</code>)</h4><img src="screenshots/10-admin-dashboard.png" alt="Dashboard Admin"></div>
+    <div class="shot-card"><h4>4.11 Manajemen Top Up Koin di Panel Admin (<code>/admin/coin-top-ups</code>)</h4><img src="screenshots/11-admin-top-ups.png" alt="Admin Top Up"></div>
+
+    <div class="page-break"></div>
+    <h2>5. Lampiran Prompt AI yang Digunakan</h2>
+    <ol>
+        <li><code>"coba kamu pelajari dulu, pdf ini prosedurnya"</code> — Menganalisis ketentuan tugas kelompok, syarat minimal 3 tabel, data transaksi, laporan print, link GitHub, dan aturan orisinalitas.</li>
+        <li><code>"yap benar sekali"</code> — Memeriksa kesesuaian struktur proyek Laravel + Filament terhadap ketentuan tugas.</li>
+        <li><code>"kamu saja yg jalan kan di komputer saya bisa?"</code> dan <code>"gas kamu aja yg atur saya ngikut"</code> — Menyiapkan environment PHP 8.5, database SQLite, migrasi, seeder, dan menjalankan server lokal.</li>
+        <li><code>"gas kamu lanjutin, saya buka mau tapi menu nya loading doang pas milih top up coin dan lain lain karena belum ada isi kan? kamu lengkapi semua, saya setuju jangan minta persetujuan saya terus"</code> — Memperbaiki ekstensi PHP <code>intl</code> untuk Filament, melengkapi resource admin dan widget statistik, menambahkan seeder, membangun seluruh halaman frontend beserta logika transaksi koin, dan menjalankan pengujian otomatis Pest.</li>
+        <li><code>"gas poin 1,2,3"</code> — Menginisialisasi repository Git untuk GitHub, mengambil screenshot seluruh halaman web, menyusun laporan siap cetak beserta lampiran prompt AI, serta membuat konfigurasi dan panduan deployment hosting online.</li>
+    </ol>
+</body>
+</html>

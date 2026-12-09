@@ -9,15 +9,15 @@
         >
         <div class="absolute inset-0 bg-gradient-to-t from-cinema-950 via-cinema-950/20 to-transparent"></div>
 
-        <div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
+        <div class="absolute top-2.5 left-2.5 right-12 flex flex-wrap gap-1">
             @if($series->is_trending)
-                <span class="px-2 py-0.5 rounded-md bg-rose-600/90 text-[10px] font-bold uppercase tracking-wider text-white">
+                <span class="px-1.5 py-0.5 rounded-md bg-rose-600/95 text-[9px] font-bold uppercase tracking-wider text-white">
                     Trending
                 </span>
             @endif
             @if($series->is_top_choice)
-                <span class="px-2 py-0.5 rounded-md bg-amber-500/90 text-[10px] font-bold uppercase tracking-wider text-black">
-                    Top Choice
+                <span class="px-1.5 py-0.5 rounded-md bg-amber-500/95 text-[9px] font-bold uppercase tracking-wider text-black">
+                    Top
                 </span>
             @endif
         </div>

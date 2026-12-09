@@ -15,7 +15,7 @@
 ### 2. Informasi Proyek & Repository
 - **Topik Tugas:** Topik 6 — Web Nonton seperti Netflix (Streaming Drama Pendek)
 - **Framework:** Laravel 13 + Filament 5 + Tailwind CSS
-- **Link Repository GitHub:** `https://github.com/<username-github>/drama-bang-project` *(Isi setelah push ke GitHub)*
+- **Link Repository GitHub:** https://github.com/famurafadel-eng/drama-bang-project-
 - **Link Hosting Online (Nilai Plus):** `https://<domain-anda>` *(Opsional setelah deploy, lihat `docs/DEPLOYMENT.md`)*
 
 ---

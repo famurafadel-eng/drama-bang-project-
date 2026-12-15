@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Naskah Presentasi DramaBang</title>
+    <style>
+        @page { size: A4; margin: 15mm; }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #18181b;
+            line-height: 1.5;
+            max-width: 790px;
+            margin: 0 auto;
+            padding: 16px;
+            font-size: 13px;
+        }
+        h1 { font-size: 20px; margin: 0 0 4px; color: #9f1239; }
+        .sub { color: #52525b; font-size: 12px; margin-bottom: 12px; font-weight: 600; }
+        .prep {
+            background: #fffbeb;
+            border: 1px solid #f59e0b;
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin-bottom: 14px;
+            font-size: 12px;
+        }
+        .step {
+            page-break-inside: avoid;
+            border: 1px solid #e4e4e7;
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin-bottom: 10px;
+            background: #ffffff;
+        }
+        .step-title {
+            font-weight: 800;
+            font-size: 13.5px;
+            color: #18181b;
+            margin-bottom: 6px;
+            border-bottom: 1px solid #f4f4f5;
+            padding-bottom: 4px;
+        }
+        .action {
+            background: #f4f4f5;
+            border-left: 3px solid #3f3f46;
+            padding: 6px 10px;
+            font-size: 12px;
+            margin-bottom: 7px;
+            border-radius: 0 6px 6px 0;
+        }
+        .action strong { color: #18181b; }
+        .say {
+            background: #fff1f2;
+            border-left: 3px solid #e11d48;
+            padding: 7px 10px;
+            font-size: 12.5px;
+            border-radius: 0 6px 6px 0;
+        }
+        .say strong { color: #9f1239; }
+        code {
+            background: #e4e4e7;
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+            font-size: 11.5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Naskah Presentasi Demo — DramaBang</h1>
+    <div class="sub">Panduan Presenter Tunggal (On Point, Cepat, Lengkap dengan Arah Tampilan)</div>
+
+    <div class="prep">
+        <strong>Persiapan Sebelum Mulai (Buka 2 Tab Browser):</strong><br>
+        • <strong>Tab 1 (Penonton):</strong> <code>http://127.0.0.1:8080/</code> — Akun: <code>user@dramabang.com</code> / Password: <code>password</code><br>
+        • <strong>Tab 2 (Admin):</strong> <code>http://127.0.0.1:8080/admin/login</code> — Akun: <code>admin@dramabang.com</code> / Password: <code>password</code>
+    </div>
+
+    <div class="step">
+        <div class="step-title">1. Pembukaan &amp; Halaman Beranda</div>
+        <div class="action"><strong>[Layar]</strong> Tampilkan <code>http://127.0.0.1:8080/</code>. Klik filter genre <strong>Romantis</strong>, ketik <code>Jakarta</code> di kotak pencarian atas, lalu klik <strong>Reset Filter</strong>.</div>
+        <div class="say"><strong>[Baca]</strong> "Kami mempresentasikan <strong>DramaBang</strong>, platform streaming drama pendek ala Netflix berbasis <strong>Laravel 13</strong>, <strong>Filament 5</strong>, dan <strong>Tailwind CSS</strong> dengan <strong>12 tabel database</strong> serta sistem <strong>transaksi koin</strong>. Di halaman <strong>Beranda</strong> tersedia Hero Banner, filter <strong>Genre</strong>, <strong>Pencarian</strong> judul/sinopsis, <strong>Sedang Trending</strong>, <strong>Pilihan Editor</strong>, dan seluruh katalog drama."</div>
+    </div>
+
+    <div class="step">
+        <div class="step-title">2. Detail Series &amp; Episode Gratis</div>
+        <div class="action"><strong>[Layar]</strong> Klik drama <strong>Janji di Senja Jakarta</strong> &rarr; klik tombol <strong>Putar</strong> pada <strong>Eps 1 (Gratis)</strong> &rarr; putar video beberapa detik.</div>
+        <div class="say"><strong>[Baca]</strong> "Di halaman detail tampil sinopsis, genre, rating usia, dan daftar episode. Episode awal berstatus <strong>Gratis</strong> sehingga bisa langsung ditonton melalui pemutar video HTML5."</div>
+    </div>
+
+    <div class="step">
+        <div class="step-title">3. Login Penonton &amp; Lanjutkan Menonton</div>
+        <div class="action"><strong>[Layar]</strong> Klik <strong>Masuk</strong> di kanan atas (<code>/login</code>) &rarr; login pakai <code>user@dramabang.com</code> / <code>password</code>. Setelah kembali ke Beranda, tunjuk badge <strong>Koin</strong> di pojok kanan atas dan baris <strong>Lanjutkan Menonton</strong>.</div>
+        <div class="say"><strong>[Baca]</strong> "Sekarang saya masuk sebagai akun penonton (<code>user@dramabang.com</code>). Pengguna baru yang mendaftar lewat menu Daftar otomatis mendapat bonus <strong>25 Koin</strong>. Setelah login, saldo koin langsung tampil di navbar dan muncul baris <strong>Lanjutkan Menonton</strong> dari progres tontonan yang tersimpan otomatis."</div>
+    </div>
+
+    <div class="step">
+        <div class="step-title">4. Transaksi Buka Episode (Koin) &amp; Daftar Saya</div>
+        <div class="action"><strong>[Layar]</strong> Buka lagi <strong>Janji di Senja Jakarta</strong> &rarr; klik <strong>Simpan ke Daftar Saya</strong> &rarr; klik <strong>Buka</strong> pada <strong>Eps 4 (20 Koin)</strong> &rarr; klik <strong>Buka Sekarang (20 Koin)</strong> &rarr; klik menu <strong>Daftar Saya</strong> di navbar.</div>
+        <div class="say"><strong>[Baca]</strong> "Untuk episode berbayar seperti Episode 4 seharga <strong>20 Koin</strong>, sistem menjalankan transaksi atomik: mengecek saldo di <code>wallets</code>, memotong 20 koin, dan mencatat akses di <code>unlocked_episodes</code>. Progres video tersimpan otomatis ke <code>watch_progress</code>, dan drama juga bisa disimpan ke menu <strong>Daftar Saya</strong> (<code>watchlists</code>)."</div>
+    </div>
+
+    <div class="step">
+        <div class="step-title">5. Top Up Koin, Bonus Harian &amp; Kode Promo</div>
+        <div class="action"><strong>[Layar]</strong> Klik menu <strong>Top Up Koin</strong> (<code>/top-up</code>) &rarr; klik <strong>Klaim Bonus Harian (+15 Koin)</strong> &rarr; pilih paket koin &rarr; isi Kode Promo <code>DRAMABARU</code> &rarr; ubah Alur Pembayaran ke <strong>Buat Tagihan Pending (Verifikasi Admin)</strong> &rarr; klik <strong>Proses Transaksi Top Up</strong> &rarr; tunjuk baris baru berstatus <code>pending</code> di <strong>Riwayat Top Up Koin</strong>.</div>
+        <div class="say"><strong>[Baca]</strong> "Di halaman <strong>Top Up Koin</strong>, pengguna bisa klaim <strong>Bonus Harian +15 Koin</strong> 1x sehari (<code>coin_claims</code>), melihat riwayat pembelian episode, dan melakukan transaksi top-up dengan pilihan metode bayar serta kode promo <code>DRAMABARU</code> untuk tambahan <strong>+20 Koin</strong>. Di sini saya buat transaksi mode <strong>Pending</strong> yang tercatat dengan kode unik di <code>coin_top_ups</code> untuk diverifikasi admin."</div>
+    </div>
+
+    <div class="step">
+        <div class="step-title">6. Panel Admin Filament &amp; Verifikasi Transaksi</div>
+        <div class="action"><strong>[Layar]</strong> Pindah ke <strong>Tab 2</strong> (<code>/admin/login</code>) &rarr; login pakai <code>admin@dramabang.com</code> / <code>password</code> &rarr; tunjuk <strong>Dasbor</strong> (4 kartu statistik) &rarr; klik menu <strong>Top Up Koin</strong> &rarr; klik <strong>Konfirmasi</strong> pada transaksi <code>pending</code> tadi &rarr; klik sekilas menu <strong>Pembelian Episode</strong> dan <strong>Series</strong>.</div>
+        <div class="say"><strong>[Baca]</strong> "Di <strong>Panel Admin</strong> (<code>/admin</code>), akses dibatasi khusus role <code>admin</code>. Pada <strong>Dasbor</strong> tampil ringkasan pengguna, katalog drama, pendapatan top-up sukses, dan episode terbuka. Di menu <strong>Top Up Koin</strong>, admin cukup klik <strong>Konfirmasi</strong> pada transaksi <code>pending</code>, maka status berubah jadi <code>success</code> dan saldo koin pengguna otomatis bertambah. Admin juga mengelola <strong>Series &amp; Episode</strong>, <strong>Genre</strong>, <strong>Banner Promo</strong>, <strong>Harga Koin</strong>, <strong>Pembelian Episode</strong>, <strong>Users</strong>, dan <strong>Wallets</strong>."</div>
+    </div>
+
+    <div class="step">
+        <div class="step-title">7. Penutup</div>
+        <div class="action"><strong>[Layar]</strong> Kembali ke Tab 1 dan <em>refresh</em> <code>/top-up</code> untuk menunjukkan saldo koin sudah bertambah.</div>
+        <div class="say"><strong>[Baca]</strong> "Sekian demo <strong>DramaBang</strong> dari kelompok kami. Seluruh source code sudah di-upload ke GitHub dan dokumentasi beserta prompt AI terlampir di laporan. Terima kasih."</div>
+    </div>
+</body>
+</html>

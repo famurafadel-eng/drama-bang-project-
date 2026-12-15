@@ -8,9 +8,9 @@
 
 | No | Nama Lengkap | NIM | Deskripsi Kerja |
 |---|---|---|---|
-| 1 | *[Isi Nama Anggota 1]* | *[Isi NIM 1]* | Perancangan database, migrasi, seeder, serta konfigurasi backend & panel admin Filament |
+| 1 | Muhammad Maxwel Bramasta | 8020220168 | Perancangan database, migrasi, seeder, serta konfigurasi backend & panel admin Filament |
 | 2 | *[Isi Nama Anggota 2]* | *[Isi NIM 2]* | Pengembangan logika transaksi koin (top-up, bonus harian, promo, buka episode) & controller |
-| 3 | *[Isi Nama Anggota 3]* | *[Isi NIM 3]* | Perancangan antarmuka frontend (Blade & Tailwind CSS), pengujian, dan penyusunan laporan |
+| 3 | Fadel Muhammad Rasyid | 8020240290 | Perancangan antarmuka frontend (Blade & Tailwind CSS), pengujian, dan penyusunan laporan |
 
 ### 2. Informasi Proyek & Repository
 - **Topik Tugas:** Topik 6 — Web Nonton seperti Netflix (Streaming Drama Pendek)
